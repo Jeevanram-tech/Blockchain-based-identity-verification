@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+/* ===== Blockchain Background ===== */
+body {
+  background: radial-gradient(circle at 20% 20%, #111827, #000);
+  color: white;
+  overflow: hidden;
+}
+
+.blockchain-bg {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  animation: moveGrid 25s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes moveGrid {
+  from { background-position: 0 0; }
+  to { background-position: 400px 400px; }
+}
+
+/* ===== Reusable UI ===== */
+.input {
+  @apply w-full px-4 py-3 rounded-xl bg-white/90 text-black
+  border border-gray-300 focus:ring-2 focus:ring-black
+  focus:outline-none;
+}
+
+.btn {
+  @apply w-full py-3 rounded-xl bg-black text-white font-semibold
+  hover:scale-[1.03] hover:bg-gray-900 transition-all;
+}
+
+.glass {
+  @apply bg-white/10 backdrop-blur-xl border border-white/20 shadow-2xl;
+}
+
